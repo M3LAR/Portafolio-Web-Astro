@@ -1,0 +1,45 @@
+---
+import type { Project } from '../utils/technologies';
+import ProjectCard from './ProjectCard.astro';
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+const [featuredProject, ...otherProjects] = projects;
+---
+
+<section id="proyectos" class="section-block" aria-labelledby="projects-heading">
+  <div class="section-grid">
+    <div class="section-aside">
+      <div>
+        <span class="section-tag">Trabajo técnico</span>
+        <h2 id="projects-heading" class="section-title">Proyectos destacados</h2>
+      </div>
+      <p class="section-subtitle">
+        Selección de proyectos cargados dinámicamente con su propósito funcional, tecnologías utilizadas, enlaces a demostraciones y código fuente.
+      </p>
+    </div>
+
+    <div class="section-content">
+      <div class="projects-bento-grid">
+        {featuredProject && <ProjectCard project={featuredProject} featured={true} />}
+        {otherProjects.map((project) => <ProjectCard project={project} featured={false} />)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 720px) {
+    .projects-bento-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

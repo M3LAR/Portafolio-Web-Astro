@@ -1,0 +1,243 @@
+---
+import type { Project } from '../utils/technologies';
+
+interface Props {
+  project: Project;
+  featured?: boolean;
+}
+
+const { project, featured = false } = Astro.props;
+---
+
+<article class:list={['project-card', { 'is-featured': featured }]}>
+  <div class="project-media">
+    <img
+      src={project.image}
+      alt={`Vista representativa de ${project.name}`}
+      loading={featured ? 'eager' : 'lazy'}
+      decoding="async"
+      class="project-image"
+    />
+    {featured && <span class="featured-badge">Proyecto principal</span>}
+  </div>
+
+  <div class="project-body">
+    <div class="project-content">
+      <h3 class="project-title">{project.name}</h3>
+      <p class="project-description">{project.description}</p>
+    </div>
+
+    <div class="project-footer">
+      <ul class="project-tech-list" aria-label={`Tecnologías usadas en ${project.name}`}>
+        {project.technologies.map((tech) => <li class="project-tech-tag">{tech}</li>)}
+      </ul>
+
+      {
+        (project.url || project.github) && (
+          <div class="project-actions">
+            {project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link link-demo"
+                aria-label={`Ver proyecto o demo de ${project.name}`}
+              >
+                Ver proyecto
+              </a>
+            )}
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link link-repo"
+                aria-label={`Ver repositorio en GitHub de ${project.name}`}
+              >
+                GitHub
+              </a>
+            )}
+          </div>
+        )
+      }
+    </div>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg);
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    min-width: 0;
+  }
+
+  .project-card.is-featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+  }
+
+  .project-media {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-surface-subtle);
+    border-bottom: 1px solid var(--color-border);
+    aspect-ratio: 16 / 10;
+  }
+
+  .project-card.is-featured .project-media {
+    border-bottom: none;
+    border-right: 1px solid var(--color-border);
+    aspect-ratio: 16 / 9;
+    height: 100%;
+  }
+
+  .project-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+  }
+
+  .project-card:hover .project-image {
+    transform: scale(1.015);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--color-secondary);
+  }
+
+  .project-body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex: 1;
+  }
+
+  .project-card.is-featured .project-body {
+    padding: 2.25rem 2rem;
+  }
+
+  .project-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .project-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--color-text);
+  }
+
+  .project-card.is-featured .project-title {
+    font-size: 1.5rem;
+  }
+
+  .project-description {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  .project-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .project-tech-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .project-tech-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-secondary);
+    background-color: var(--color-secondary-tint);
+    border: 1px solid rgba(121, 80, 200, 0.28);
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .project-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.35rem;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .link-demo {
+    background-color: var(--color-primary);
+    color: var(--color-bg);
+    border: 1px solid var(--color-primary);
+  }
+
+  .link-demo:hover {
+    background-color: var(--color-text);
+    border-color: var(--color-text);
+    color: var(--color-bg);
+  }
+
+  .link-repo {
+    background-color: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-border-strong);
+  }
+
+  .link-repo:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    background-color: var(--color-primary-tint);
+  }
+
+  @media (max-width: 820px) {
+    .project-card.is-featured {
+      grid-template-columns: 1fr;
+    }
+
+    .project-card.is-featured .project-media {
+      border-right: none;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .project-card.is-featured .project-body {
+      padding: 1.5rem;
+    }
+  }
+</style>

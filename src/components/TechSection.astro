@@ -28,16 +28,15 @@ const { technologies } = Astro.props;
             const tooltipId = `tooltip-tech-${slugifyTechName(tech.name)}`;
             return (
               <li class="tech-cell">
-                <button
-                  type="button"
-                  class="tech-trigger"
+                <div
+                  class="tech-item"
+                  tabindex="0"
                   aria-label={tech.name}
                   aria-describedby={tooltipId}
                 >
                   <img
                     src={tech.icon}
-                    alt=""
-                    role="presentation"
+                    alt={tech.name}
                     width="44"
                     height="44"
                     loading="lazy"
@@ -47,7 +46,7 @@ const { technologies } = Astro.props;
                   <span id={tooltipId} role="tooltip" class="tech-tooltip">
                     {tech.name}
                   </span>
-                </button>
+                </div>
               </li>
             );
           })
@@ -60,7 +59,7 @@ const { technologies } = Astro.props;
 <script>
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && document.activeElement instanceof HTMLElement) {
-      if (document.activeElement.classList.contains('tech-trigger')) {
+      if (document.activeElement.classList.contains('tech-item')) {
         document.activeElement.blur();
       }
     }
@@ -82,26 +81,24 @@ const { technologies } = Astro.props;
     display: flex;
   }
 
-  .tech-trigger {
+  .tech-item {
     position: relative;
     width: 100%;
     min-height: 112px;
     padding: 1.5rem;
     background: transparent;
-    border: none;
-    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: background-color 0.15s ease;
   }
 
-  .tech-trigger:hover,
-  .tech-trigger:focus-visible {
+  .tech-item:has(.tech-icon:hover),
+  .tech-item:focus-visible {
     background-color: var(--color-primary-tint);
   }
 
-  .tech-trigger:focus-visible {
+  .tech-item:focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: -2px;
   }
@@ -113,8 +110,8 @@ const { technologies } = Astro.props;
     transition: transform 0.15s ease;
   }
 
-  .tech-trigger:hover .tech-icon,
-  .tech-trigger:focus-visible .tech-icon {
+  .tech-icon:hover,
+  .tech-item:focus-visible .tech-icon {
     transform: translateY(-3px);
   }
 
@@ -140,8 +137,8 @@ const { technologies } = Astro.props;
     z-index: 10;
   }
 
-  .tech-trigger:hover .tech-tooltip,
-  .tech-trigger:focus-visible .tech-tooltip {
+  .tech-icon:hover + .tech-tooltip,
+  .tech-item:focus-visible .tech-tooltip {
     opacity: 1;
     visibility: visible;
     transform: translateX(-50%) translateY(0);
@@ -152,7 +149,7 @@ const { technologies } = Astro.props;
       grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
     }
 
-    .tech-trigger {
+    .tech-item {
       min-height: 96px;
       padding: 1.25rem;
     }

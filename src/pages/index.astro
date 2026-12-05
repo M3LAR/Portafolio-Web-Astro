@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import HeroSection from '../components/HeroSection.astro';
+import TechSection from '../components/TechSection.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+
+import projectsData from '../data/projects.json';
+import { extractTechnologiesFromProjects, type Project } from '../utils/technologies';
+
+const projects: Project[] = projectsData;
+const technologies = extractTechnologiesFromProjects(projects);
+
+const profile = {
+  name: 'Jesús T. G.',
+  specialty: 'Desarrollador de Software & Backend',
+  description:
+    'Especializado en el diseño y desarrollo de servicios backend, APIs REST y gestión de bases de datos relacionales. Este portfolio recopila mis proyectos técnicos y las tecnologías con las que construyo soluciones mantenibles.',
+  githubUrl: 'https://github.com/M3LAR',
+  linkedinUrl: 'https://www.linkedin.com/',
+  email: 'contacto@ejemplo.com',
+};
+---
+
+<BaseLayout
+  title={`${profile.name} — Portfolio Técnico`}
+  description={profile.description}
+>
+  <Header name={profile.name} role={profile.specialty} />
+
+  <div class="page-shell">
+    <main id="contenido-principal" class="swiss-frame">
+      <HeroSection
+        name={profile.name}
+        specialty={profile.specialty}
+        description={profile.description}
+        githubUrl={profile.githubUrl}
+        linkedinUrl={profile.linkedinUrl}
+      />
+
+      <TechSection technologies={technologies} />
+
+      <ProjectsSection projects={projects} />
+
+      <ContactSection
+        githubUrl={profile.githubUrl}
+        linkedinUrl={profile.linkedinUrl}
+        email={profile.email}
+      />
+    </main>
+  </div>
+</BaseLayout>

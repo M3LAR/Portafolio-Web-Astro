@@ -1,0 +1,161 @@
+---
+import type { TechnologyItem } from '../utils/technologies';
+import { slugifyTechName } from '../utils/technologies';
+
+interface Props {
+  technologies: TechnologyItem[];
+}
+
+const { technologies } = Astro.props;
+---
+
+<section id="tecnologias" class="section-block" aria-labelledby="tech-heading">
+  <div class="section-grid">
+    <div class="section-aside">
+      <div>
+        <span class="section-tag">Stack técnico</span>
+        <h2 id="tech-heading" class="section-title">Tecnologías</h2>
+      </div>
+      <p class="section-subtitle">
+        Generadas dinámicamente y ordenadas según su frecuencia en los proyectos publicados. Pasa el cursor o navega con teclado sobre cada icono para consultar su nombre.
+      </p>
+    </div>
+
+    <div class="section-content">
+      <ul class="tech-bento-grid" aria-label="Lista de tecnologías utilizadas en los proyectos">
+        {
+          technologies.map((tech) => {
+            const tooltipId = `tooltip-tech-${slugifyTechName(tech.name)}`;
+            return (
+              <li class="tech-cell">
+                <button
+                  type="button"
+                  class="tech-trigger"
+                  aria-describedby={tooltipId}
+                >
+                  <img
+                    src={tech.icon}
+                    alt={tech.name}
+                    width="44"
+                    height="44"
+                    loading="lazy"
+                    decoding="async"
+                    class="tech-icon"
+                  />
+                  <span id={tooltipId} role="tooltip" class="tech-tooltip">
+                    {tech.name}
+                  </span>
+                </button>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && document.activeElement instanceof HTMLElement) {
+      if (document.activeElement.classList.contains('tech-trigger')) {
+        document.activeElement.blur();
+      }
+    }
+  });
+</script>
+
+<style>
+  .tech-bento-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+  }
+
+  .tech-cell {
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+  }
+
+  .tech-trigger {
+    position: relative;
+    width: 100%;
+    min-height: 112px;
+    padding: 1.5rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+  }
+
+  .tech-trigger:hover,
+  .tech-trigger:focus-visible {
+    background-color: var(--color-primary-tint);
+  }
+
+  .tech-trigger:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+
+  .tech-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    object-fit: contain;
+    transition: transform 0.15s ease;
+  }
+
+  .tech-trigger:hover .tech-icon,
+  .tech-trigger:focus-visible .tech-icon {
+    transform: translateY(-3px);
+  }
+
+  .tech-tooltip {
+    position: absolute;
+    bottom: 0.55rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background-color: var(--color-text);
+    color: var(--color-bg);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    padding: 0.28rem 0.55rem;
+    border-radius: var(--radius-sm);
+    border-bottom: 2px solid var(--color-secondary);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+    z-index: 10;
+  }
+
+  .tech-trigger:hover .tech-tooltip,
+  .tech-trigger:focus-visible .tech-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    .tech-bento-grid {
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+    }
+
+    .tech-trigger {
+      min-height: 96px;
+      padding: 1.25rem;
+    }
+
+    .tech-icon {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+  }
+</style>

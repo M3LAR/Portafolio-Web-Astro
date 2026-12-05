@@ -1,0 +1,25 @@
+[
+  {
+    "name": "Proyecto Ejemplo 1 - API REST y Gestión Backend",
+    "description": "Proyecto de ejemplo principal para demostrar una arquitectura backend con endpoints REST, persistencia de datos relacional y autenticación.",
+    "technologies": ["Java", "Spring Boot", "PostgreSQL", "JavaScript"],
+    "image": "/img/proyecto-ejemplo-1.jpg",
+    "url": "https://ejemplo.com/proyecto-1",
+    "github": "https://github.com/usuario/proyecto-ejemplo-1"
+  },
+  {
+    "name": "Proyecto Ejemplo 2 - Servicio de Datos",
+    "description": "Segundo proyecto de ejemplo enfocado en la gestión de consultas, transacciones y conexión con bases de datos SQL.",
+    "technologies": ["Java", "Spring Boot", "MariaDB"],
+    "image": "/img/proyecto-ejemplo-2.jpg",
+    "url": "https://ejemplo.com/proyecto-2",
+    "github": "https://github.com/usuario/proyecto-ejemplo-2"
+  },
+  {
+    "name": "Proyecto Ejemplo 3 - Aplicación Web",
+    "description": "Tercer proyecto de ejemplo con cliente interactivo en navegador conectado a servicios backend.",
+    "technologies": ["Java", "JavaScript", "PostgreSQL"],
+    "image": "/img/proyecto-ejemplo-3.jpg",
+    "url": "https://ejemplo.com/proyecto-3"
+  }
+]

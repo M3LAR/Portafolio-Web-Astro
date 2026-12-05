@@ -38,6 +38,7 @@ html {
   font-size: 16px;
   line-height: 1.6;
   scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -84,11 +85,12 @@ body {
 /* Estados de foco visibles para navegación por teclado (WCAG 2.2 AA) */
 :focus {
   outline: none;
-  scroll-margin-top: 5rem;
+  scroll-margin-top: 5.5rem;
 }
 
-:target {
-  scroll-margin-top: 5rem;
+:target,
+[id] {
+  scroll-margin-top: 5.5rem;
 }
 
 :focus-visible {
@@ -127,11 +129,11 @@ img {
 
 .section-grid {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: 200px 1fr;
 }
 
 .section-aside {
-  padding: 2rem 1.5rem;
+  padding: 2rem 1.25rem;
   border-right: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
@@ -186,6 +188,18 @@ img {
     border-right: none;
     border-bottom: 1px solid var(--color-border);
     padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 7.5rem;
+  }
+
+  :focus,
+  :target,
+  [id] {
+    scroll-margin-top: 7.5rem;
   }
 }
 

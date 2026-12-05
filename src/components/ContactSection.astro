@@ -1,0 +1,113 @@
+---
+interface Props {
+  githubUrl: string;
+  linkedinUrl: string;
+  email: string;
+}
+
+const { githubUrl, linkedinUrl, email } = Astro.props;
+---
+
+<footer id="contacto" class="section-block" aria-labelledby="contact-heading">
+  <div class="section-grid">
+    <div class="section-aside">
+      <div>
+        <span class="section-tag">Canales directos</span>
+        <h2 id="contact-heading" class="section-title">Contacto</h2>
+      </div>
+      <p class="section-subtitle">
+        Para consultas profesionales, oportunidades técnicas o revisión de repositorios.
+      </p>
+    </div>
+
+    <div class="section-content">
+      <div class="contact-bento-grid">
+        <a
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-card"
+        >
+          <span class="contact-channel">GitHub</span>
+          <span class="contact-value">Repositorios y código fuente</span>
+          <span class="contact-action">Visitar perfil</span>
+        </a>
+
+        <a
+          href={linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-card"
+        >
+          <span class="contact-channel">LinkedIn</span>
+          <span class="contact-value">Trayectoria y perfil profesional</span>
+          <span class="contact-action">Conectar</span>
+        </a>
+
+        <a href={`mailto:${email}`} class="contact-card">
+          <span class="contact-channel">Correo electrónico</span>
+          <span class="contact-value">{email}</span>
+          <span class="contact-action">Enviar mensaje</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .contact-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .contact-card {
+    padding: 2rem 1.75rem;
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    text-decoration: none;
+    color: var(--color-text);
+    transition: background-color 0.15s ease;
+    min-height: 150px;
+  }
+
+  .contact-card:hover {
+    background-color: var(--color-primary-tint);
+  }
+
+  .contact-channel {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-secondary);
+  }
+
+  .contact-value {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    word-break: break-word;
+  }
+
+  .contact-action {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (max-width: 820px) {
+    .contact-bento-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-card {
+      min-height: auto;
+      padding: 1.5rem;
+    }
+  }
+</style>

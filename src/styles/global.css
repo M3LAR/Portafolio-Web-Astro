@@ -84,6 +84,11 @@ body {
 /* Estados de foco visibles para navegación por teclado (WCAG 2.2 AA) */
 :focus {
   outline: none;
+  scroll-margin-top: 5rem;
+}
+
+:target {
+  scroll-margin-top: 5rem;
 }
 
 :focus-visible {
@@ -93,7 +98,7 @@ body {
 
 a {
   color: inherit;
-  text-decoration-Thickness: 1px;
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
 }
 
@@ -169,6 +174,7 @@ img {
 
 .section-content {
   min-width: 0;
+  overflow: hidden;
 }
 
 @media (max-width: 900px) {

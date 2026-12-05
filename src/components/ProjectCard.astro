@@ -77,7 +77,8 @@ const { project, featured = false } = Astro.props;
   .project-card.is-featured {
     grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: stretch;
   }
 
   .project-media {
@@ -86,13 +87,14 @@ const { project, featured = false } = Astro.props;
     background-color: var(--color-surface-subtle);
     border-bottom: 1px solid var(--color-border);
     aspect-ratio: 16 / 10;
+    min-width: 0;
   }
 
   .project-card.is-featured .project-media {
     border-bottom: none;
     border-right: 1px solid var(--color-border);
-    aspect-ratio: 16 / 9;
-    height: 100%;
+    aspect-ratio: auto;
+    min-height: 280px;
   }
 
   .project-image {
@@ -100,6 +102,11 @@ const { project, featured = false } = Astro.props;
     height: 100%;
     object-fit: cover;
     transition: transform 0.25s ease;
+  }
+
+  .project-card.is-featured .project-image {
+    position: absolute;
+    inset: 0;
   }
 
   .project-card:hover .project-image {
@@ -234,6 +241,12 @@ const { project, featured = false } = Astro.props;
     .project-card.is-featured .project-media {
       border-right: none;
       border-bottom: 1px solid var(--color-border);
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+    }
+
+    .project-card.is-featured .project-image {
+      position: static;
     }
 
     .project-card.is-featured .project-body {

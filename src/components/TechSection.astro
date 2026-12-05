@@ -31,11 +31,13 @@ const { technologies } = Astro.props;
                 <button
                   type="button"
                   class="tech-trigger"
+                  aria-label={tech.name}
                   aria-describedby={tooltipId}
                 >
                   <img
                     src={tech.icon}
-                    alt={tech.name}
+                    alt=""
+                    role="presentation"
                     width="44"
                     height="44"
                     loading="lazy"
@@ -70,6 +72,8 @@ const { technologies } = Astro.props;
     list-style: none;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+    margin-right: -1px;
+    margin-bottom: -1px;
   }
 
   .tech-cell {

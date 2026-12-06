@@ -14,12 +14,13 @@ const technologies = extractTechnologiesFromProjects(projects);
 
 const profile = {
   name: 'Jesús T. G.',
-  specialty: 'Desarrollador de Software & Backend',
+  specialty: 'Desarrollador de Software',
   description:
-    'Especializado en el diseño y desarrollo de servicios backend, APIs REST y gestión de bases de datos relacionales. Este portfolio recopila mis proyectos técnicos y las tecnologías con las que construyo soluciones mantenibles.',
+    'Desarrollador de software centrado en backend: APIs REST con Java y Spring Boot, y bases de datos relacionales. Aquí están los proyectos que he construido y las tecnologías con las que trabajo.',
+  stack: 'Spring Boot, JavaScript, SQL',
   githubUrl: 'https://github.com/M3LAR',
-  linkedinUrl: 'https://www.linkedin.com/',
-  email: 'contacto@ejemplo.com',
+  linkedinUrl: 'https://www.linkedin.com/in/jesus-temprano-gallego/',
+  email: 'jesustempranogallego@gmail.com',
 };
 ---
 
@@ -37,6 +38,9 @@ const profile = {
         description={profile.description}
         githubUrl={profile.githubUrl}
         linkedinUrl={profile.linkedinUrl}
+        stack={profile.stack}
+        projectCount={projects.length}
+        technologyCount={technologies.length}
       />
 
       <TechSection technologies={technologies} />

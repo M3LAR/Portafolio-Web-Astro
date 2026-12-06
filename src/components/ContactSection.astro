@@ -9,7 +9,7 @@ const { githubUrl, linkedinUrl, email } = Astro.props;
 
 const channelCount = [githubUrl, linkedinUrl, email].filter(Boolean).length;
 const channelCountLabel =
-  channelCount === 1 ? '1 canal directo' : `${channelCount} canales directos`;
+  channelCount === 1 ? '1 vía de contacto' : `${channelCount} vías de contacto`;
 ---
 
 <footer id="contacto" class="section-block" aria-labelledby="contact-heading">

@@ -17,6 +17,7 @@ const profile = {
   specialty: 'Desarrollador de Software',
   description:
     'Desarrollador de software centrado en backend: APIs REST con Java y Spring Boot, y bases de datos relacionales. Aquí están los proyectos que he construido y las tecnologías con las que trabajo.',
+  stack: 'Spring Boot, JavaScript, SQL',
   githubUrl: 'https://github.com/M3LAR',
   linkedinUrl: 'https://www.linkedin.com/in/jesus-temprano-gallego/',
   email: 'jesustempranogallego@gmail.com',
@@ -37,6 +38,9 @@ const profile = {
         description={profile.description}
         githubUrl={profile.githubUrl}
         linkedinUrl={profile.linkedinUrl}
+        stack={profile.stack}
+        projectCount={projects.length}
+        technologyCount={technologies.length}
       />
 
       <TechSection technologies={technologies} />

@@ -6,13 +6,17 @@ interface Props {
 }
 
 const { githubUrl, linkedinUrl, email } = Astro.props;
+
+const channelCount = [githubUrl, linkedinUrl, email].filter(Boolean).length;
+const channelCountLabel =
+  channelCount === 1 ? '1 canal directo' : `${channelCount} canales directos`;
 ---
 
 <footer id="contacto" class="section-block" aria-labelledby="contact-heading">
   <div class="section-grid">
     <div class="section-aside">
       <div>
-        <span class="section-tag">Canales directos</span>
+        <span class="section-tag">{channelCountLabel}</span>
         <h2 id="contact-heading" class="section-title">Contacto</h2>
       </div>
       <!-- <p class="section-subtitle">

@@ -85,12 +85,12 @@ body {
 /* Estados de foco visibles para navegación por teclado (WCAG 2.2 AA) */
 :focus {
   outline: none;
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 0.5rem;
 }
 
 :target,
 [id] {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 0.5rem;
 }
 
 :focus-visible {

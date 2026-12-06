@@ -14,6 +14,8 @@ const { project, featured = false } = Astro.props;
     <img
       src={project.image}
       alt={`Vista representativa de ${project.name}`}
+      width="1280"
+      height="720"
       loading={featured ? 'eager' : 'lazy'}
       decoding="async"
       class="project-image"

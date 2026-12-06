@@ -7,13 +7,16 @@ interface Props {
 }
 
 const { technologies } = Astro.props;
+
+const techCountLabel =
+  technologies.length === 1 ? '1 tecnología' : `${technologies.length} tecnologías`;
 ---
 
 <section id="tecnologias" class="section-block" aria-labelledby="tech-heading">
   <div class="section-grid">
     <div class="section-aside">
       <div>
-        <span class="section-tag">Stack técnico</span>
+        <span class="section-tag">{techCountLabel}</span>
         <h2 id="tech-heading" class="section-title">Tecnologías</h2>
       </div>
       <!-- <p class="section-subtitle">

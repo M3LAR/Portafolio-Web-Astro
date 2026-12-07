@@ -1,0 +1,70 @@
+name: Runner smoke test
+
+on:
+  push:
+    branches: [dev]
+    paths:
+      - .github/workflows/runner-smoke.yml
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: [self-hosted, homelab]
+    steps:
+      - name: Identidad y entorno
+        run: |
+          id
+          pwd
+          echo "HOME=$HOME"
+
+      - name: Comprobar aislamiento
+        run: |
+          set -e
+          test ! -e /var/www/sites/m3lar.com && echo "OK: /var/www oculto"
+          test ! -e /opt/docker && echo "OK: /opt/docker oculto"
+          test ! -e /etc/cloudflared && echo "OK: /etc/cloudflared oculto"
+          test ! -e /var/lib/docker && echo "OK: /var/lib/docker oculto"
+          test ! -S /run/docker.sock && echo "OK: docker.sock oculto"
+          if curl -fsS --max-time 2 http://127.0.0.1:2019/config/ >/dev/null 2>&1; then
+            echo "ERROR: admin de Caddy accesible"
+            exit 1
+          else
+            echo "OK: admin de Caddy inaccesible"
+          fi
+
+      - name: Comprobar escritura permitida y denegada
+        run: |
+          set -e
+          mkdir -p /var/lib/deploy/incoming/smoke
+          echo hola > /var/lib/deploy/incoming/smoke/test.txt
+          cat /var/lib/deploy/incoming/smoke/test.txt
+
+          if touch /var/www/smoke 2>/dev/null; then
+            echo "ERROR: escritura en /var/www"
+            exit 1
+          else
+            echo "OK: /var/www no escribible"
+          fi
+
+          if touch /opt/docker/smoke 2>/dev/null; then
+            echo "ERROR: escritura en /opt/docker"
+            exit 1
+          else
+            echo "OK: /opt/docker no escribible"
+          fi
+
+          rm -rf /var/lib/deploy/incoming/smoke
+
+      - name: Comprobar systemctl
+        run: |
+          systemctl list-units --no-pager >/dev/null
+          echo "OK: D-Bus accesible"
+
+          if timeout 5 systemctl start ssh.service 2>/dev/null; then
+            echo "ERROR: systemctl pudo iniciar ssh.service"
+            exit 1
+          else
+            echo "OK: systemctl no autorizado para unidades arbitrarias"
+          fi

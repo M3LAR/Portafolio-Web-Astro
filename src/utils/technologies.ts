@@ -23,7 +23,9 @@ export function slugifyTechName(techName: string): string {
 }
 
 export function getTechnologyIcon(techName: string): string {
-  return `/tech/${slugifyTechName(techName)}.svg`;
+  const icon = `/tech/${slugifyTechName(techName)}.svg`;
+  // Cambiar esta versión al actualizar los SVG de public/tech.
+  return `${icon}?v=20261207`;
 }
 
 export function extractTechnologiesFromProjects(projects: Project[]): TechnologyItem[] {

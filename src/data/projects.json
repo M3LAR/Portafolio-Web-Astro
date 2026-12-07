@@ -3,7 +3,7 @@
     "name": "Chat en tiempo real",
     "description": "Aplicación de mensajería con registro y autenticación, conversaciones individuales y grupales, mensajes en tiempo real por WebSocket, envío de archivos e imágenes, avatares, confirmaciones de lectura y respuestas asistidas por IA.",
     "technologies": ["Java", "Spring Boot", "JavaScript", "Vue", "WebSocket", "MariaDB", "PostgreSQL", "Docker", "Git"],
-    "image": "/img/proyecto-ejemplo-1.jpg",
+    "image": "/img/ChatSpring.png",
     "url": "https://chat-app.m3lar.dev",
     "github": "https://github.com/M3LAR/Chat-Spring"
   },
@@ -11,7 +11,7 @@
     "name": "Gestión de usuarios y departamentos",
     "description": "Aplicación web de gestión de usuarios y departamentos con autenticación, perfiles, altas, bajas y consultas paginadas, API REST y consulta de imágenes de la NASA. Proyecto final de la asignatura DWES del ciclo DAW.",
     "technologies": ["PHP", "MariaDB", "JavaScript", "Git" ],
-    "image": "/img/proyecto-ejemplo-2.jpg",
+    "image": "/img/AplicacionFinalDWES.png",
     "url": "https://final-dwes.m3lar.dev",
     "github": "https://github.com/M3LAR/JTGDWESAplicacionFinal"
   }

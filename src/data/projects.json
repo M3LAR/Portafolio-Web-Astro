@@ -1,25 +1,18 @@
 [
   {
-    "name": "Proyecto Ejemplo 1 - API REST y Gestión Backend",
-    "description": "Proyecto de ejemplo principal para demostrar una arquitectura backend con endpoints REST, persistencia de datos relacional y autenticación.",
-    "technologies": ["Java", "Spring Boot", "PostgreSQL", "JavaScript"],
+    "name": "Chat en tiempo real",
+    "description": "Aplicación de mensajería con registro y autenticación, conversaciones individuales y grupales, mensajes en tiempo real por WebSocket, envío de archivos e imágenes, avatares, confirmaciones de lectura y respuestas asistidas por IA.",
+    "technologies": ["Java", "Spring Boot", "JavaScript", "Vue", "WebSocket", "MariaDB", "PostgreSQL", "Docker", "Git"],
     "image": "/img/proyecto-ejemplo-1.jpg",
-    "url": "https://ejemplo.com/proyecto-1",
-    "github": "https://github.com/usuario/proyecto-ejemplo-1"
+    "url": "https://chat-app.m3lar.dev",
+    "github": "https://github.com/M3LAR/Chat-Spring"
   },
   {
-    "name": "Proyecto Ejemplo 2 - Servicio de Datos",
-    "description": "Segundo proyecto de ejemplo enfocado en la gestión de consultas, transacciones y conexión con bases de datos SQL.",
-    "technologies": ["Java", "Spring Boot", "MariaDB"],
+    "name": "Gestión de usuarios y departamentos",
+    "description": "Aplicación web de gestión de usuarios y departamentos con autenticación, perfiles, altas, bajas y consultas paginadas, API REST y consulta de imágenes de la NASA. Proyecto final de la asignatura DWES del ciclo DAW.",
+    "technologies": ["PHP", "MariaDB", "JavaScript", "Git" ],
     "image": "/img/proyecto-ejemplo-2.jpg",
-    "url": "https://ejemplo.com/proyecto-2",
-    "github": "https://github.com/usuario/proyecto-ejemplo-2"
-  },
-  {
-    "name": "Proyecto Ejemplo 3 - Aplicación Web",
-    "description": "Tercer proyecto de ejemplo con cliente interactivo en navegador conectado a servicios backend.",
-    "technologies": ["Java", "JavaScript", "PostgreSQL"],
-    "image": "/img/proyecto-ejemplo-3.jpg",
-    "url": "https://ejemplo.com/proyecto-3"
+    "url": "https://final-dwes.m3lar.dev",
+    "github": "https://github.com/M3LAR/JTGDWESAplicacionFinal"
   }
 ]

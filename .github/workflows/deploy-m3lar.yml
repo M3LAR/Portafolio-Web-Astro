@@ -1,0 +1,76 @@
+name: Deploy m3lar.com
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: deploy-m3lar
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m3lar-site
+          path: dist/
+
+  deploy:
+    needs: build
+    runs-on: [self-hosted, homelab]
+    steps:
+      - name: Descargar artifact por API
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ARTIFACT_ID="$(curl -fsSL \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(a["id"] for a in d["artifacts"] if a["name"] == "m3lar-site"))')"
+          curl -fsSL \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" \
+            -o artifact.zip
+          rm -rf site
+          mkdir -p site
+          python3 -m zipfile -e artifact.zip site
+          test -f site/index.html
+          echo "Artifact descargado y extraído"
+
+      - name: Handoff y despliegue
+        run: |
+          set -euo pipefail
+          STAGE=/var/lib/deploy/incoming/m3lar
+          exec 9<>"$STAGE/.deploy.lock"
+          flock 9
+          python3 - "$STAGE/site.tar" <<'PY'
+          import os
+          import sys
+          import tarfile
+
+          out = sys.argv[1]
+          with tarfile.open(out, "w") as tf:
+              for root, dirs, files in os.walk("site"):
+                  for name in files:
+                      path = os.path.join(root, name)
+                      tf.add(path, arcname=os.path.relpath(path, "site"))
+          PY
+          flock -u 9
+          systemctl start deploy@m3lar.service

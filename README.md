@@ -87,6 +87,8 @@ Todos los proyectos viven en `src/data/projects.json`. **El primer elemento del 
 | `image` | string | Ruta a la imagen, por ejemplo `/img/proyecto.jpg` |
 | `url` | string (opcional) | Demo o página del proyecto |
 | `github` | string (opcional) | Repositorio. Si se omite, no se muestra el enlace |
+| `chrome` | string (opcional) | Enlace a la extensión en Chrome Web Store |
+| `firefox` | string (opcional) | Enlace a la extensión en Firefox Add-ons |
 
 Ejemplo:
 
@@ -95,11 +97,13 @@ Ejemplo:
   "name": "Proyecto de ejemplo",
   "description": "Descripción breve del proyecto y sus funcionalidades principales.",
   "technologies": ["Java", "Spring Boot", "PostgreSQL"],
-  "image": "/img/proyecto-ejemplo.jpg",
+  "image": "/img/proyecto.jpg",
   "url": "https://ejemplo.com",
   "github": "https://github.com/usuario/proyecto"
 }
 ```
+
+Para extensiones de navegador sin repositorio público se pueden usar `chrome` y `firefox` en lugar de `github`.
 
 Las imágenes se colocan en `public/img/`. Se recomienda 16:9 para el proyecto destacado y al menos 1200 px de ancho; el resto de tarjetas recorta con `object-fit: cover`.
 

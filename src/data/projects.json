@@ -14,5 +14,13 @@
     "image": "/img/AplicacionFinalDWES.png",
     "url": "https://final-dwes.m3lar.dev",
     "github": "https://github.com/M3LAR/JTGDWESAplicacionFinal"
+  },
+  {
+    "name": "Free Game Deals",
+    "description": "Extensión de navegador publicada en Chrome y Firefox que reúne los juegos con un 100 % de descuento en Steam, Epic Games y GOG. Permite consultar las ofertas activas desde una única vista, sin tener que revisar cada tienda por separado.",
+    "technologies": ["JavaScript", "Git"],
+    "image": "/img/FreeGameDeals.png",
+    "chrome": "https://chromewebstore.google.com/detail/ppgbmhladaddmbbfaepagdepcbdodnma",
+    "firefox": "https://addons.mozilla.org/en-US/firefox/addon/free-game-deals/"
   }
 ]

@@ -35,7 +35,7 @@ const { project, featured = false } = Astro.props;
       </ul>
 
       {
-        (project.url || project.github) && (
+        (project.url || project.github || project.chrome || project.firefox) && (
           <div class="project-actions">
             {project.url && (
               <a
@@ -46,6 +46,28 @@ const { project, featured = false } = Astro.props;
                 aria-label={`Ver proyecto o demo de ${project.name}`}
               >
                 Ver proyecto
+              </a>
+            )}
+            {project.chrome && (
+              <a
+                href={project.chrome}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link link-chrome"
+                aria-label={`Ver ${project.name} en Chrome Web Store`}
+              >
+                Chrome
+              </a>
+            )}
+            {project.firefox && (
+              <a
+                href={project.firefox}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link link-firefox"
+                aria-label={`Ver ${project.name} en Firefox Add-ons`}
+              >
+                Firefox
               </a>
             )}
             {project.github && (
@@ -223,13 +245,17 @@ const { project, featured = false } = Astro.props;
     color: var(--color-bg);
   }
 
-  .link-repo {
+  .link-repo,
+  .link-chrome,
+  .link-firefox {
     background-color: transparent;
     color: var(--color-text);
     border: 1px solid var(--color-border-strong);
   }
 
-  .link-repo:hover {
+  .link-repo:hover,
+  .link-chrome:hover,
+  .link-firefox:hover {
     border-color: var(--color-primary);
     color: var(--color-primary);
     background-color: var(--color-primary-tint);

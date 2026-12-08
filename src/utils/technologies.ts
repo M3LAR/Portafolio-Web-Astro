@@ -5,6 +5,8 @@ export interface Project {
   image: string;
   url?: string;
   github?: string;
+  chrome?: string;
+  firefox?: string;
 }
 
 export interface TechnologyItem {

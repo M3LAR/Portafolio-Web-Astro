@@ -5,22 +5,39 @@
     "technologies": ["Java", "Spring Boot", "JavaScript", "Vue", "WebSocket", "MariaDB", "PostgreSQL", "Docker", "Git"],
     "image": "/img/ChatSpring.png",
     "url": "https://chat-app.m3lar.dev",
-    "github": "https://github.com/M3LAR/Chat-Spring"
+    "extraUrls": {
+      "GitHub": "https://github.com/M3LAR/Chat-Spring"
+    }
   },
   {
     "name": "Gestión de usuarios y departamentos",
     "description": "Aplicación web de gestión de usuarios y departamentos con autenticación, perfiles, altas, bajas y consultas paginadas, API REST y consulta de imágenes de la NASA. Proyecto final de la asignatura DWES del ciclo DAW.",
-    "technologies": ["PHP", "MariaDB", "JavaScript", "Git" ],
+    "technologies": ["PHP", "MariaDB", "JavaScript", "Git"],
     "image": "/img/AplicacionFinalDWES.png",
     "url": "https://final-dwes.m3lar.dev",
-    "github": "https://github.com/M3LAR/JTGDWESAplicacionFinal"
+    "extraUrls": {
+      "GitHub": "https://github.com/M3LAR/JTGDWESAplicacionFinal"
+    }
+  },
+  {
+    "name": "Microblog Laravel",
+    "description": "Microblog simple desarrollado con Laravel 12 para el ciclo DAW, como estudio del framework. Incluye registro e inicio de sesión, publicaciones editables y borrables solo por su autor, vista individual y perfiles públicos.",
+    "technologies": ["PHP", "Laravel", "MariaDB", "Git"],
+    "image": "/img/MicroblogLaravel.png",
+    "url": "https://microblog-laravel.m3lar.dev",
+    "extraUrls": {
+      "GitHub": "https://github.com/M3LAR/MicroblogLaravel",
+      "Estudio-Laravel": "https://github.com/M3LAR/MicroblogLaravel/blob/master/doc/EstudioFramework.md"
+    }
   },
   {
     "name": "Free Game Deals",
     "description": "Extensión de navegador publicada en Chrome y Firefox que reúne los juegos con un 100 % de descuento en Steam, Epic Games y GOG. Permite consultar las ofertas activas desde una única vista, sin tener que revisar cada tienda por separado.",
     "technologies": ["JavaScript", "Git"],
     "image": "/img/FreeGameDeals.png",
-    "chrome": "https://chromewebstore.google.com/detail/ppgbmhladaddmbbfaepagdepcbdodnma",
-    "firefox": "https://addons.mozilla.org/en-US/firefox/addon/free-game-deals/"
+    "extraUrls": {
+      "Chrome": "https://chromewebstore.google.com/detail/ppgbmhladaddmbbfaepagdepcbdodnma",
+      "Firefox": "https://addons.mozilla.org/en-US/firefox/addon/free-game-deals/"
+    }
   }
 ]

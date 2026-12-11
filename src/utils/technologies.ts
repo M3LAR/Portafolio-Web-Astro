@@ -4,9 +4,7 @@ export interface Project {
   technologies: string[];
   image: string;
   url?: string;
-  github?: string;
-  chrome?: string;
-  firefox?: string;
+  extraUrls?: Record<string, string>;
 }
 
 export interface TechnologyItem {

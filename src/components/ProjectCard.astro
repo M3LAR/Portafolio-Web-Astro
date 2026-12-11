@@ -7,6 +7,25 @@ interface Props {
 }
 
 const { project, featured = false } = Astro.props;
+
+const extraUrlLabels: Record<string, string> = {
+  github: 'GitHub',
+  chrome: 'Chrome',
+  firefox: 'Firefox',
+  'estudio-laravel': 'Estudio Laravel',
+};
+
+const extraUrlLabel = (key: string): string => {
+  const label = extraUrlLabels[key];
+  if (label) return label;
+
+  return key
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+};
+
+const extraUrls = Object.entries(project.extraUrls ?? {});
 ---
 
 <article class:list={['project-card', { 'is-featured': featured }]}>
@@ -35,7 +54,7 @@ const { project, featured = false } = Astro.props;
       </ul>
 
       {
-        (project.url || project.github || project.chrome || project.firefox) && (
+        (project.url || extraUrls.length > 0) && (
           <div class="project-actions">
             {project.url && (
               <a
@@ -48,39 +67,17 @@ const { project, featured = false } = Astro.props;
                 Ver proyecto
               </a>
             )}
-            {project.chrome && (
+            {extraUrls.map(([key, href]) => (
               <a
-                href={project.chrome}
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="project-link link-chrome"
-                aria-label={`Ver ${project.name} en Chrome Web Store`}
+                class="project-link link-extra"
+                aria-label={`Ver ${extraUrlLabel(key)} de ${project.name}`}
               >
-                Chrome
+                {extraUrlLabel(key)}
               </a>
-            )}
-            {project.firefox && (
-              <a
-                href={project.firefox}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="project-link link-firefox"
-                aria-label={`Ver ${project.name} en Firefox Add-ons`}
-              >
-                Firefox
-              </a>
-            )}
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="project-link link-repo"
-                aria-label={`Ver repositorio en GitHub de ${project.name}`}
-              >
-                GitHub
-              </a>
-            )}
+            ))}
           </div>
         )
       }
@@ -245,17 +242,13 @@ const { project, featured = false } = Astro.props;
     color: var(--color-bg);
   }
 
-  .link-repo,
-  .link-chrome,
-  .link-firefox {
+  .link-extra {
     background-color: transparent;
     color: var(--color-text);
     border: 1px solid var(--color-border-strong);
   }
 
-  .link-repo:hover,
-  .link-chrome:hover,
-  .link-firefox:hover {
+  .link-extra:hover {
     border-color: var(--color-primary);
     color: var(--color-primary);
     background-color: var(--color-primary-tint);
